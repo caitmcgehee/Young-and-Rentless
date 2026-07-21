@@ -1,0 +1,457 @@
+<style>
+  :root {
+    --navy-deep: #101d30;
+    --navy: #16283f;
+    --navy-soft: #1f3552;
+    --coral: #d9502f;
+    --coral-dark: #b83f24;
+    --flag-red: #a8433c;
+    --flag-cream: #ede6d6;
+    --cream: #faf7f1;
+    --ink: #1c2430;
+    --ink-soft: #4a5568;
+    --line: #e4ded2;
+    --display: "Barlow Condensed", sans-serif;
+    --body: "Inter", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  .flag-strip {
+    display: flex;
+    height: 4px;
+    width: 100%;
+  }
+  .flag-strip span { flex: 1; }
+  .flag-strip span:nth-child(1) { background: var(--navy); }
+  .flag-strip span:nth-child(2) { background: var(--flag-cream); }
+  .flag-strip span:nth-child(3) { background: var(--flag-red); }
+
+  body {
+    margin: 0;
+    font-family: var(--body);
+    color: var(--ink);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: 0.01em; }
+
+  a { color: inherit; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: radial-gradient(120% 140% at 15% 0%, var(--navy-soft) 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    color: #fff;
+    padding: 72px 0 96px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -10%;
+    top: -20%;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,112,63,0.18) 0%, rgba(232,112,63,0) 70%);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--display);
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 22px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 2px;
+    background: var(--coral);
+    display: inline-block;
+  }
+
+  .eyebrow .star {
+    color: var(--flag-cream);
+    font-size: 12px;
+    transform: translateY(-1px);
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.02;
+    font-weight: 600;
+    max-width: 14ch;
+  }
+
+  .hero h1 .accent { color: var(--coral); }
+
+  .hero p.sub {
+    font-family: var(--body);
+    font-size: clamp(16px, 2vw, 19px);
+    line-height: 1.6;
+    color: #cdd7e3;
+    max-width: 46ch;
+    margin: 26px 0 36px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--coral);
+    color: #fff;
+    border: none;
+    font-family: var(--display);
+    font-size: 19px;
+    letter-spacing: 0.03em;
+    padding: 16px 30px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover { background: var(--coral-dark); transform: translateY(-1px); }
+  .btn-primary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  .microcopy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #a9b7c8;
+  }
+
+  .microcopy span { display: flex; align-items: center; gap: 6px; }
+  .microcopy svg { flex: none; }
+
+  /* ---------- How it works ---------- */
+  .section { padding: 88px 0; }
+  .section-head { max-width: 60ch; margin-bottom: 52px; }
+  .section-head .kicker {
+    font-family: var(--display);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--coral-dark);
+    font-size: 13px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .section-head h2 {
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .step {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 30px 26px 32px;
+    position: relative;
+  }
+
+  .step .num {
+    font-family: var(--display);
+    font-size: 46px;
+    color: var(--coral);
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+
+  .step h3 {
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .step p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---------- Math card ---------- */
+  .math {
+    background: var(--navy);
+    border-radius: 6px;
+    padding: 44px clamp(24px, 5vw, 56px);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+    color: #fff;
+  }
+
+  .math h3 {
+    font-size: 26px;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+
+  .math p {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #ccd6e2;
+    margin: 0;
+  }
+
+  .ledger {
+    background: var(--navy-deep);
+    border-radius: 5px;
+    padding: 26px 28px;
+    font-family: var(--display);
+  }
+
+  .ledger-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 18px;
+  }
+
+  .ledger-row:last-child { border-bottom: none; }
+  .ledger-row .label { font-family: var(--body); font-size: 14.5px; color: #a9b7c8; }
+  .ledger-row .val { font-size: 20px; }
+  .ledger-row.minus .val { color: #ffb59a; }
+  .ledger-row.total { border-top: 2px solid var(--coral); margin-top: 6px; padding-top: 16px; }
+  .ledger-row.total .label { color: #fff; font-family: var(--display); font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .ledger-row.total .val { color: var(--coral); font-size: 30px; }
+
+  /* ---------- Lead form ---------- */
+  .capture {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: clamp(28px, 5vw, 52px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+  }
+
+  .capture-copy h2 { font-size: clamp(26px, 3.4vw, 32px); color: var(--navy); margin-bottom: 14px; }
+  .capture-copy p { color: var(--ink-soft); font-size: 15.5px; line-height: 1.6; max-width: 40ch; }
+
+  form { display: flex; flex-direction: column; gap: 14px; }
+
+  label {
+    font-family: var(--display);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 3px;
+    font-family: var(--body);
+    font-size: 15px;
+    background: var(--cream);
+  }
+
+  input:focus-visible { outline: 2.5px solid var(--coral); outline-offset: 1px; border-color: var(--coral); }
+
+  .field { margin-bottom: 2px; }
+
+  .submit-btn {
+    margin-top: 8px;
+    background: var(--coral);
+    color: #fff;
+    border: none;
+    font-family: var(--display);
+    font-size: 17px;
+    letter-spacing: 0.02em;
+    padding: 15px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .submit-btn:hover { background: var(--coral-dark); }
+  .submit-btn:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+  .confirm {
+    display: none;
+    background: #f4ece2;
+    border: 1px solid #e6cba7;
+    border-radius: 4px;
+    padding: 18px 20px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .confirm.show { display: block; }
+  form.hide { display: none; }
+
+  .trust-line {
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--navy-deep);
+    color: #9fb0c4;
+    padding: 34px 0;
+    font-size: 13.5px;
+  }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer strong { color: #fff; font-weight: 600; }
+
+  @media (max-width: 820px) {
+    .steps { grid-template-columns: 1fr; }
+    .math { grid-template-columns: 1fr; }
+    .capture { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-primary { transition: none; }
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<div class="flag-strip"><span></span><span></span><span></span></div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Young &amp; Rentless <span class="star">&#9733;</span></span>
+    <h1>Stop Paying Your Landlord. <span class="accent">Start Building Your Own Wealth.</span></h1>
+    <p class="sub">Learn how young professionals and first-time buyers can purchase a home, offset the mortgage with roommates, and begin building long-term wealth.</p>
+    <a href="#book" class="btn-primary">See If You're Ready to Buy</a>
+    <div class="microcopy">
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#e8703f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Free 30-minute strategy session</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#e8703f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No obligation</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#e8703f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Personalized buying plan</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">How it works</span>
+      <h2>Three steps from renter to homeowner.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Free strategy session</h3>
+        <p>We run the real numbers on your income, a target home price, and what roommates in your market actually pay.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Find and buy the right home</h3>
+        <p>Three to five bedrooms, in a location that attracts roommates, financed the smart way.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Move in and start collecting rent</h3>
+        <p>We coach you through screening roommates, writing a lease, and handling your first year of homeownership.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="math">
+      <div>
+        <h3>Here's the math</h3>
+        <p>Buy a 3-bedroom home for $275,000. Your mortgage runs about $2,000 a month. Two roommates pay $900 each. You cover $200. Everything you would have spent renting, you get to save or invest instead.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row"><span class="label">Monthly mortgage</span><span class="val">$2,000</span></div>
+        <div class="ledger-row minus"><span class="label">Roommate 1 pays</span><span class="val">&minus;$900</span></div>
+        <div class="ledger-row minus"><span class="label">Roommate 2 pays</span><span class="val">&minus;$900</span></div>
+        <div class="ledger-row total"><span class="label">Your cost</span><span class="val">$200/mo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="book" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="capture">
+      <div class="capture-copy">
+        <h2>See if you're ready to buy</h2>
+        <p>Tell us a little about you, and we'll follow up to schedule your free 30-minute strategy session. No obligation, just a real conversation about your numbers.</p>
+      </div>
+      <div>
+        <form id="leadForm">
+          <div class="field">
+            <label for="firstName">First name</label>
+            <input type="text" id="firstName" name="firstName" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone (optional)</label>
+            <input type="tel" id="phone" name="phone">
+          </div>
+          <button type="submit" class="submit-btn">Book My Free Session</button>
+        </form>
+        <div class="confirm" id="confirmMsg"></div>
+        <p class="trust-line">Proudly serving veterans and first-time buyers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Young &amp; Rentless. All rights reserved.</span>
+    <span>Veteran-owned &middot; <strong>Licensed through Goldman Partners Realty</strong>, 865-444-3240</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('leadForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('firstName').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var form = document.getElementById('leadForm');
+    var confirmBox = document.getElementById('confirmMsg');
+
+    fetch("https://script.google.com/macros/s/AKfycbw_xPH9R91hKNWS-kTnezRnsy1l7ucPMV8vjFCkm0Z9milh3RHdY0gd1ohPWPLGJtxCfg/exec", {
+      method: "POST",
+      body: JSON.stringify({ firstName: name, email: email, phone: phone }),
+      headers: { "Content-Type": "text/plain" }
+    });
+
+    form.classList.add('hide');
+    confirmBox.textContent = "Thanks, " + (name || "there") + ". We'll be in touch within 24 hours to schedule your free session.";
+    confirmBox.classList.add('show');
+  });
+</script>
